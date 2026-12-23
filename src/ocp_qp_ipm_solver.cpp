@@ -104,7 +104,6 @@ void OcpQpIpmSolver::setSolverSettings(const OcpQpIpmSolverSettings& solver_sett
   d_ocp_qp_ipm_arg_set_mu0(&solver_settings_.mu0, ocp_qp_ipm_arg_ptr);
   d_ocp_qp_ipm_arg_set_iter_max(&solver_settings_.iter_max, ocp_qp_ipm_arg_ptr);
   d_ocp_qp_ipm_arg_set_alpha_min(&solver_settings_.alpha_min, ocp_qp_ipm_arg_ptr);
-  d_ocp_qp_ipm_arg_set_mu0(&solver_settings_.mu0, ocp_qp_ipm_arg_ptr);
   d_ocp_qp_ipm_arg_set_tol_stat(&solver_settings_.tol_stat, ocp_qp_ipm_arg_ptr);
   d_ocp_qp_ipm_arg_set_tol_eq(&solver_settings_.tol_eq, ocp_qp_ipm_arg_ptr);
   d_ocp_qp_ipm_arg_set_tol_ineq(&solver_settings_.tol_ineq, ocp_qp_ipm_arg_ptr);
