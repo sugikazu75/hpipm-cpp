@@ -319,6 +319,31 @@ TEST_F(OcpQpIpmSolver_test, compareResults) {
 } // namespace hpipm
 
 
+TEST(OcpQpIpmSettings, preservesIterationLimitAcrossWorkspaceResize) {
+  std::vector<hpipm::OcpQp> qp(2);
+  qp[0].A = qp[0].B = Eigen::MatrixXd::Identity(1, 1);
+  qp[0].b = Eigen::VectorXd::Zero(1);
+  qp[0].Q = qp[1].Q = qp[0].R = Eigen::MatrixXd::Identity(1, 1);
+  qp[0].S = Eigen::MatrixXd::Zero(1, 1);
+  qp[0].q = qp[1].q = Eigen::VectorXd::Zero(1);
+  qp[0].r = Eigen::VectorXd::Constant(1, -4.);
+  qp[0].idxbu = {0};
+  qp[0].lbu = Eigen::VectorXd::Constant(1, -1.);
+  qp[0].ubu = Eigen::VectorXd::Ones(1);
+  const Eigen::VectorXd x0 = Eigen::VectorXd::Zero(1);
+  std::vector<hpipm::OcpQpSolution> sol(2);
+  hpipm::OcpQpIpmSolverSettings settings;
+  settings.iter_max = 1;
+  hpipm::OcpQpIpmSolver solver(qp, settings);
+  EXPECT_EQ(solver.solve(x0, qp, sol), hpipm::HpipmStatus::MaxIterReached);
+  EXPECT_EQ(solver.getSolverStatistics().iter, 1);
+
+  settings.iter_max = 30;
+  solver.setSolverSettings(settings);
+  EXPECT_EQ(solver.solve(x0, qp, sol), hpipm::HpipmStatus::Success);
+  EXPECT_NEAR(sol[0].u[0], 1., 1e-7);
+}
+
 int main(int argc, char** argv) {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

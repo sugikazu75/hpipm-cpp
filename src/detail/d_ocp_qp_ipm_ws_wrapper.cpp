@@ -140,7 +140,8 @@ void d_ocp_qp_ipm_ws_wrapper::resize(const std::shared_ptr<d_ocp_qp_dim_wrapper>
                                      const std::shared_ptr<d_ocp_qp_ipm_arg_wrapper>& ipm_arg) {
   dim_ = dim;
   ipm_arg_ = ipm_arg;
-  ipm_arg_->resize(dim_);
+  // The solver has already resized and configured the argument. Resizing
+  // it here would reset all user settings to SPEED before allocation.
   const hpipm_size_t new_memsize = d_ocp_qp_ipm_ws_memsize(dim_->get(), ipm_arg_->get());
   if (memory_ != nullptr && new_memsize > memsize_) {
     free(memory_);
